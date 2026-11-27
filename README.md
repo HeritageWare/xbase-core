@@ -1,19 +1,18 @@
 # xBase core
 
-Candidate shared primitives and data format profiles for HeritageWare xBase projects.
+Shared storage primitives for HeritageWare xBase projects.
 
-Potential shared primitives include fixed-width values, encoding, DBF readers and diagnostics. Adopt a primitive only after its behavior is understood in the dialects that use it. Version memo, index and locking semantics per product where they differ.
+`RecordArea` validates the exact byte length of an already identified fixed-width record region and iterates borrowed records in physical order. It retains every byte, including the leading status byte. Product readers own their header and field descriptors, footer rules, deletion and visibility semantics, and memo, index, and locking profiles.
 
-**Status:** Foundation setup. No implementation or conformance results have been published.
+The initial consumers target the fixed-width Visual FoxPro DBF profile and the non-memo dBASE III DOS profile. Shared behavior here is limited to record slicing, with specification-derived product layouts and independently authored synthetic coverage. Consult each consumer for its supported formats and evidence.
 
-## First milestone
+## Build and test
 
-Identify what the Visual FoxPro DBF slice genuinely shares with other xBase profiles. Establish versioned format evidence before consolidating implementations.
+```sh
+cargo build --locked
+cargo test --locked
+```
 
-See the [Foundation roadmap](https://github.com/heritageware/foundation/blob/main/ROADMAP.md), [compatibility policy](https://github.com/heritageware/foundation/blob/main/COMPATIBILITY.md), and [conformance plan](https://github.com/heritageware/foundation/blob/main/CONFORMANCE.md).
+See the [compatibility policy](https://github.com/heritageware/foundation/blob/main/COMPATIBILITY.md) and [conformance plan](https://github.com/heritageware/foundation/blob/main/CONFORMANCE.md).
 
-This project is independent of the original vendors. Product names identify historical compatibility targets.
-
-## License
-
-Original source code, build configuration, and executable examples are licensed under [Apache-2.0](LICENSE). Original prose documentation is licensed under [CC BY 4.0](LICENSE-DOCS). Third-party material retains its own terms.
+Original code is licensed under [Apache-2.0](LICENSE). Original prose is licensed under [CC BY 4.0](LICENSE-DOCS).

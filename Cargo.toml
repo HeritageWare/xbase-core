@@ -1,0 +1,11 @@
+[package]
+name = "xbase-core"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.91"
+license = "Apache-2.0"
+description = "Shared storage primitives for HeritageWare xBase products"
+publish = false
+
+[lints.rust]
+unsafe_code = "forbid"
