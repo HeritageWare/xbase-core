@@ -1,10 +1,13 @@
 # xBase core
 
-Shared storage primitives for HeritageWare xBase projects.
+Shared storage primitives for HeritageWare xBase projects. The crate uses Rust 1.91 and has zero external dependencies.
 
-`RecordArea` validates the exact byte length of an already identified fixed-width record region and iterates borrowed records in physical order. It retains every byte, including the leading status byte. Product readers own their header and field descriptors, footer rules, deletion and visibility semantics, and memo, index, and locking profiles.
+- `records` provides `RecordArea` and `RecordAreaError` for validating and traversing an exact physical record region. Iteration borrows records in storage order and retains every byte, including the status byte.
+- `fields` provides bounded borrowing through `FieldSlice`, byte padding and trimming, exact ASCII decimal validation and formatting, logical byte conversion, and Gregorian `YYYYMMDD` validation. Numeric formatting right-aligns the result, rounds ties away from zero, and reports width overflow.
+- `header` classifies dBASE II, dBASE III and Visual FoxPro version bytes, recognizes the active and deleted record marks, and checks record width and count multiplication. Unclassified version bytes retain their original value.
+- `nulls` reads and writes individual bits in Visual FoxPro `_NullFlags` storage for DBF and related tables such as SCX, VCX, and PJX. Readers can borrow a bitmap immutably, and writers can update a borrowed mutable slice.
 
-The initial consumers target the fixed-width Visual FoxPro DBF profile and the non-memo dBASE III DOS profile. Shared behavior here is limited to record slicing, with specification-derived product layouts and independently authored synthetic coverage. Consult each consumer for its supported formats and evidence.
+Product readers own descriptor layout, code pages, blank-value conventions, visibility, footers, and memo, index, and locking rules. Version classification is a byte-level operation. For variable-length Visual FoxPro tables, the format profile supplies the bitmap layout and bit assignments. [Shared storage boundary](https://github.com/heritageware/foundation/blob/main/adr/0002-xbase-record-boundary.md) · [Profile evidence](TESTING.md#profile-evidence)
 
 ## Build and test
 

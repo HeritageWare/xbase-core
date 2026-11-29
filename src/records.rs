@@ -3,6 +3,8 @@
 use std::fmt;
 use std::slice::ChunksExact;
 
+use crate::header::checked_record_area_len;
+
 /// The exact byte region for a table's physical records.
 #[derive(Clone, Debug)]
 pub struct RecordArea<'a> {
@@ -40,12 +42,7 @@ impl<'a> RecordArea<'a> {
         record_width: usize,
         record_count: usize,
     ) -> Result<Self, RecordAreaError> {
-        if record_width == 0 {
-            return Err(RecordAreaError::ZeroWidth);
-        }
-        let expected = record_width
-            .checked_mul(record_count)
-            .ok_or(RecordAreaError::SizeOverflow)?;
+        let expected = checked_record_area_len(record_width, record_count)?;
         if bytes.len() != expected {
             return Err(RecordAreaError::LengthMismatch {
                 expected,
